@@ -1,0 +1,227 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs,array}
+\usepackage[margin=1in]{geometry}
+\usepackage[colorlinks=true,allcolors=blue]{hyperref}
+\usepackage{xurl}
+\hypersetup{pdftitle={Order 35 and the sharp log-concavity bound in Kishore's problem on zero forcing with subcubic complements},pdfauthor={Haobo Ma; Wenlin Zhang},pdfsubject={Zero forcing and log-concavity; CC BY 4.0}}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{conjecture}[theorem]{Conjecture}
+\newtheorem{example}[theorem]{Example}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\title{Order 35 and the sharp log-concavity bound in Kishore's problem on zero forcing with subcubic complements}
+\author{Haobo Ma\\\small ChronoAI Pte Ltd, Singapore
+\and Wenlin Zhang\\\small National University of Singapore\\\small ChronoAI Pte Ltd, Singapore}
+\date{28 December 2026\thanks{Copyright \copyright\ 2026 Haobo Ma and Wenlin Zhang.
+Licensed under Creative Commons Attribution 4.0 International (CC BY 4.0).}}
+\begin{document}
+\maketitle
+\begin{abstract}
+Kishore's minimum-order question for failure of zero-forcing log-concavity with subcubic complements (arXiv:2612.21558v1, Section 3, p.~4, after Proposition 5) has answer 35, by a component bound and enumeration through ten vertices. Exactly 38 graphs up to isomorphism attain this minimum. For each order $n\ge35$ we maximize $c_2c_4/c_3^2$ among graphs in this class with $c_4>0$, where $c_j$ counts zero forcing sets of size $n-j$. We characterize the maximizers and show that their number up to isomorphism has period three.
+\end{abstract}
+
+\section{The threshold and its witnesses}
+Kishore proved unimodality for graphs with subcubic complements and exhibited failures of log-concavity at every order from 36 onward \cite[Theorem~1 and Proposition~5]{K}. Immediately after the proof of Proposition~5, Kishore writes \cite[Section~3, p.~4]{K}, \textquotedblleft We do not know the first order of such a failure among all subcubic complements.\textquotedblright{} The first order is 35.
+
+Let $G$ be a finite simple undirected graph on $n$ vertices. A blue vertex with exactly one white neighbor may turn it blue. A white set is \emph{successful} if, starting with all other vertices blue, a sequence of such forces colors the entire graph blue. The initial blue set is then a zero forcing set. Brimkov~\cite[Definition~7.1]{Th} and Boyer and coauthors~\cite[Definition~1 and footnote~1, p.~2]{B} index the zero forcing polynomial by the size of the initial blue set. Following Kishore~\cite[Section~1]{K}, we index the same polynomial by the number of white vertices and write
+\[
+ Z(G;x)=\sum_{j=0}^n c_j x^{n-j},\qquad
+ c_j=\#\{\text{successful white sets of size }j\}.
+\]
+Two distinct vertices are twins when all other vertices see both or neither. Complementation preserves this relation.
+
+At order 35, Kishore's complement consists of a square with a leaf at each of two adjacent vertices, a matching and an isolate. It gives $c_2c_4-c_3^2=581\cdot62-190^2=-78$ \cite[Subcubic proof checks]{KC}. Replacing the matching and isolate by nine three-vertex paths and one edge increases $c_2$ by four and preserves $c_3$ and $c_4$. The difference becomes $585\cdot62-190^2=170$. Theorem~\ref{ratio} shows that this choice maximizes $c_2c_4/c_3^2$ and gives the sharp bound at every larger order.
+
+Kishore checked this class for log-concavity at orders 13--16 \cite[Theorem~1 and Section~3]{K0}. Section~4 of that note reports AI assistance with search design, code, mathematical arguments, checks and writing. Kishore also reports AI assistance with proofs, computations, tests and drafting in the later preprint \cite[Section~6, p.~7]{K}.
+
+\newpage
+\begin{theorem}\label{main}
+Among finite simple graphs $G$ whose complement $F$ has maximum degree at most three, the least order $n$ at which the coefficients of the ordinary zero forcing polynomial fail log-concavity is 35. Here failure means $c_j^2<c_{j-1}c_{j+1}$ for some $1\le j<n$, where $c_j$ counts zero forcing sets of size $n-j$.
+
+At order 35 failure occurs exactly when $F$ consists of a four-cycle with a leaf attached to each of two adjacent vertices, together with a disjoint union of cliques and complete bipartite graphs on the remaining 29 vertices, and $F$ has at most 12 unordered pairs of twins (vertices with identical neighbors outside the pair). There are 38 such graphs up to isomorphism.
+\end{theorem}
+
+\section{Counting by components}
+Successful sets are closed under taking subsets, since one can skip forces whose targets have already turned blue \cite[Section~2]{K}. By Brimkov~\cite[Theorem~7.2(2),(4)]{Th} and Boyer and coauthors~\cite[Theorem~1(2)--(3), pp.~3--4]{B}, as also used by Kishore~\cite[proof of Theorem~1, p.~3]{K}, a singleton succeeds exactly when its vertex is nonisolated in $G$, and a pair of such vertices succeeds exactly when they are nontwins. Indeed, a vertex distinguishing them can force one, leaving a successful singleton. Being equal or twins is an equivalence relation, since transposing twins is an automorphism and $(ab)(bc)(ab)=(ac)$ for distinct vertices.
+
+We have $c_0=1$ and $c_2\le\binom{c_1}{2}$. To see $c_1c_3\le c_2^2$, take a successful singleton $v$ and a successful triple $T$. At least two choices of $a\in T$ lie outside the twin class of $v$, since the vertices of $T$ are pairwise nontwins. Each gives an ordered pair of successful pairs $(\{v,a\},T\setminus\{a\})$. Each output has at most two preimages including the choice of $a$, since designating $v$ in the first pair recovers everything.
+
+After a first force all remaining white vertices belong to the forcer's neighborhood in $F$, so $c_j=0$ for $j\ge5$ \cite[Section~2]{K}. Only rank three can fail, and $c_4>0$ requires at least five vertices. Henceforth $n\ge5$, so every singleton succeeds.
+
+For a disconnected complement, the identities below are the rank-three and rank-four cases of the multiway join formula of Agent~3 of the Sniper AI project \cite[Exact multiway join formula]{S1}, applied to complement components in \cite[Exact restricted join census]{S2}. See also Kishore's binary rule \cite[Section~2]{K0}, \cite[Lemma~6, p.~5]{K}. We give the argument in our notation, including the one-component case.
+
+Fix a component $C$ of $F$ of order $m$. Let $a,b$ count successful triples and four-sets contained in $C$. Call a successful pair or triple in $C$ \emph{extendible} if its vertices have a common neighbor in $F$. Write $Q$ for the graph on $C$ of extendible pairs and $q$ for its number of edges. Let $\mathcal T$ be the family of extendible triples and $t=|\mathcal T|$. For a nontrivial join with part $G[C]$, the relaxed counts $r_3,r_4$ of Sniper's Agent~3 are $a,b$ and the helper counts $s_2,s_3$ are $q,t$. Set
+\[
+ x_C=a+(n-m)q,\qquad y_C=b+(n-m)t.
+\]
+Then $c_3=\sum_C x_C$ and $c_4=\sum_C y_C$. Indeed, a first force leaves at least two whites in a single component, which uniquely identifies the component by strict majority. If one white lies outside, that vertex must be forced first, and any common neighbor of the residue in $F$ can force it in $G$. This gives exactly the two extension terms. For internal sets of size at least two, a forcer must itself be internal, so all four parameters can be computed within $C$ using successful singletons as the base case.
+
+Put $B=\binom n2$. Since $c_2\le B$ and the cross terms of $(\sum_C x_C)^2$ are nonnegative, failure requires some component with
+\begin{equation}\label{bad}
+ x_C^2<B y_C .
+\end{equation}
+We determine all such components up to ambient order 35.
+
+\section{A bound for large components}
+Write $x=x_C$, $y=y_C$. Let $P$ consist of the edges of the triangles on the triples in $\mathcal T$, and let $s=|E(P)|$. We adapt Kishore's Lemmas~3 and~4 \cite[pp.~2--3]{K} to triples counted by $x$.
+
+A successful pair cannot have three common neighbors in $F$, since then it would be a twin pair. Each $T\in\mathcal T$ exhausts the neighborhood of a center in $F$. A first force on $T$ uses a different vertex adjacent in $F$ to exactly two of its members. Thus two centers would give that successful pair three common neighbors. Each center determines its triple, so $t\le m$ and each pair belongs to at most two triples of $\mathcal T$. A first force on a four-set leaves such a triple, with the fourth vertex distinct from its center. Hence
+\[
+ 3t\le2s,\qquad s\le q,\qquad y\le(n-4)t .
+\]
+
+For either $R=P$ or $R=Q$, let $I_R$ count incidences between its edges and the triples counted by $x$. Each edge has a common neighbor in $F$ which can force any third vertex outside its closed neighborhood in $F$. This gives at least $n-4$ extensions. For an edge in one member of $\mathcal T$ we may use its center and add that triple itself. For an edge in two, each center is the sole possible exception for its own construction, so all $n-2$ extensions succeed. Thus
+\[
+ I_R\ge(n-4)|E(R)|+3t.
+\]
+Writing $d_v$ for degree in $R$, we have
+\[
+ x\ge I_R-\sum_{v\in C}\binom{d_v}{2}+t .
+\]
+Indeed, a triple with $k$ edges contributes at most one via $k-\binom k2+\binom k3$. Each incident edge pair specifies a unique triple and the $t$ indicated triangles all succeed.
+
+For $Q$, each vertex has at most six neighbors via two steps in $F$, giving $\sum_v\binom{d_v}2\le5q$. For $P$, let $r_v$ count members of $\mathcal T$ through $v$. Their centers are neighbors of $v$, so $r_v\le3$ and $r_v\le d_v\le 2r_v$ by the multiplicity bound. On this interval $\binom{d_v}2\le4d_v-3r_v$ by convexity and the two endpoints. Summing gives at most $8s-9t$. We conclude
+\begin{equation}\label{bound}
+ x\ge(n-9)q+4t,\qquad x\ge(n-12)s+13t .
+\end{equation}
+
+Suppose $t>0$. We claim
+\begin{equation}\label{cycles}
+ q\ge m-2+\lceil3t/4\rceil .
+\end{equation}
+First, $Q$ has at most two components whenever $q>0$ (see also Yuuki~\cite[Lemma~4.4]{Y}). Choose an edge $uz$ of $Q$ with common neighbor $v$ in $F$. A vertex $w$ distinguishes $u,z$ in $F$, say $wu$ is an edge and $wz$ is not. Then $v,w$ share $u$ and are distinguished by $z$, so $vw$ is in $Q$. Thus the adjacent vertices $u,v$ of $F$ both have positive degree in $Q$. From any such vertex a two-step walk in $F$ stays within its $Q$-component at the end of the walk. Indeed, distinct endpoints are either adjacent in $Q$ or twins, in which case their transposition preserves $Q$ and they share a $Q$-neighbor. Every vertex of $C$ is reachable by an even walk from $u$ or $v$, by prepending $vu$ to an odd path from $u$.
+
+Now consider the $t$ triangle vectors in the binary cycle space of $Q$. In any relation, the coefficients of triangles sharing an edge agree, and a triangle with an unshared edge has coefficient zero. Group triangles by chains of shared edges. A group supporting a nonzero coefficient has at least four members since each of the three edges of any one triangle requires a different partner. Thus there are at most $\lfloor t/4\rfloor$ free coefficients. The rank is at least $\lceil3t/4\rceil$ and at most $q-m+2$, since an even subgraph is determined by its edges outside a spanning forest. This proves \eqref{cycles}.
+
+If \eqref{bad} holds and $m\ge11$, then $1\le t\le n$. Put
+\[
+ S=\lceil3t/2\rceil,\; D=\max(S,9+\lceil3t/4\rceil),\quad
+ L=\max\left((n-9)D+4t,\begin{cases}10t&n=11,\\
+ (n-12)S+13t&n\ge12.\end{cases}\right)
+\]
+By \eqref{bound} and \eqref{cycles}, $x\ge L$ (at $n=11$ use $s\le3t$). Direct integer substitution gives $L^2\ge\binom n2(n-4)t$ for $11\le n\le35$, $1\le t\le n$. The routine \texttt{arithmetic} in \texttt{check.py} evaluates these two nested loops. This contradicts \eqref{bad}.
+
+\section{Small components and the cases of order 35}
+For $m\le10$ and $\max(5,m)\le n\le35$, the routine \texttt{components} finds two exceptions to $x^2\ge By$. Both have $n=35$ and $m=6$.
+\begin{center}
+\begin{tabular}{lrrrrrr}
+\toprule
+Component of $F$ & $a$ & $b$ & $q$ & $t$ & $x$ & $y$\\
+\midrule
+Four-cycle with leaves at adjacent vertices &16&4&6&2&190&62\\
+Six-cycle with one diameter &18&4&6&2&192&62\\
+\bottomrule
+\end{tabular}
+\end{center}
+The first row is also the component calculation in Kishore's Proposition~5 \cite[p.~4]{K}.
+
+Here are details for reproducing the check. Start with one vertex and add a vertex adjacent to any one, two or three old vertices of degree below three. Every connected subcubic graph of order at least two arises this way by deleting a leaf of a spanning tree. Keep one graph per canonical adjacency matrix. We use individualization and equitable partition refinement as in McKay and Piperno~\cite[Sections~2.3--2.4 and 3.1]{MP}. Sniper's Agent~3 uses a smallest nonsingleton cell and skips equivalent twin branches \cite[Exact restricted join census]{S2}. Here we start with one cell and repeatedly split each cell by the vector of neighbor counts in the ordered cells, sorting the pieces by that vector. When stable, branch on each possible vertex to single out first in the first nonsingleton cell and refine again. Take the least resulting ordered adjacency encoding. Isomorphisms preserve all splits and permute the branches, and identical final encodings exhibit an isomorphism.
+
+We use the recurrence of Sniper's Agent~3 \cite{S1,S2} in complement notation. For each graph write $N_F(u)$ for the neighbors of $u$ in $F$. Start with all singletons. For $k=2,3,4$ retain a $k$-set $W$ precisely when some $u\in C\setminus W$ has $N_F(u)\cap W$ among the retained $(k-1)$-sets. This is exactly the first-force test. For $k=2,3$ count retained sets contained in some neighborhood to obtain $q,t$. Substitute the counts at each indicated ambient order. This establishes the lower bound 35.
+
+At $n=35$ an exceptional component contributes at most $595\cdot62-190^2=790$ to $By-x^2$. There are at most five such components. If any other component has $q>0$, then its $x$ is at least 31 by the extension argument. The resulting cross term is at least $2\cdot190\cdot31>5\cdot790$, precluding failure. Thus exactly one exceptional component occurs and all others have $q=0$, hence $x=y=0$ by the first-force test.
+
+A connected component has $q=0$ precisely when it is a clique or a complete bipartite graph. This is equivalent to the characterization of Barrett, van der Holst and Loewy~\cite[Proposition~4, p.~270]{BHL}. Indeed, if $uz$ is an edge of $Q$, take a common neighbor $v$ in $F$ and a vertex $w$ adjacent to $u$ but not $z$, interchanging $u,z$ if needed. On $w,u,v,z$ only the edges $uz,vw$ are undecided. With zero, one or two of these edges present we obtain, respectively, an induced four-vertex path, a triangle with a pendant edge, or a complete graph on four vertices minus one edge. Each admits this labeling, so $q=0$ excludes exactly those three induced subgraphs.
+
+\newpage
+In a later study of non-unimodality, Yuuki~\cite[Propositions~4.1--4.2 and Lemmas~4.3--4.4]{Y} also gives the component identities, the characterization for $q=0$, the bound of two components for $Q$ when $q>0$, and the exterior packing estimate for $8\le n\le51$ and complement degree at most four. Yuuki credits the earlier trureturing work for the component reduction and path packing and reports AI assistance with derivations, programming and verification \cite[Section~1.2]{Y}.
+
+Let $d$ count twin pairs in $F$, so $c_2=595-d$. Among the remaining 29 vertices there must be a twin pair, either within a nontrivial component or among isolates. Hence $62c_2\le62\cdot594<192^2$, excluding the second row. For the first row $62(595-d)>190^2$ exactly when $d\le12$. Nine three-vertex paths and one edge give $d=10$, yielding
+\[
+ (c_0,c_1,c_2,c_3,c_4)=(1,35,585,190,62),\qquad
+ 190^2=36100<36270=585\cdot62 .
+\]
+
+\paragraph{Counting the witnesses.} We adapt Yuuki's excess calculation for the degree-four problem \cite[Section~8, Step~4, pp.~19--20]{Y}. The square with leaves has no twins, and twins in different components must be isolates. For an exterior component of order $k$ with $d'$ twin pairs define its excess to be $3d'-k$. A clique has $\binom{k}{2}$ pairs and $K_{i,j}$ with $1\le i\le j$ and $j\ge2$ has $\binom i2+\binom j2$. The table gives the excess for each nontrivial subcubic possibility.
+\[
+\begin{array}{c|rrrrrrrr}
+ & K_{1,2}& K_2 & K_{2,2}& K_{1,3}& K_3 & K_{2,3}&K_{3,3}&K_4\\ \hline
+ 3d'-k &0&1&2&5&6&7&12&14
+\end{array}
+\]
+Treat the $\ell$ isolates together. Their excess $3\binom{\ell}{2}-\ell$ starts at $0,-1,1,6$ for $\ell=0,1,2,3$ and is at least 14 thereafter. Thus the total excess $E=3d-29$ lies between $-1$ and $7$ and is congruent to $1$ modulo three. For each possible $E$ the number of types is
+\[
+ [z^E]\,\frac{z^{-1}+1+z+z^6}{(1-z)(1-z^2)(1-z^5)(1-z^6)(1-z^7)}.
+\]
+Each denominator factor chooses the multiplicity of one positive-excess component. These components together have order at most $2(E+1)\le16$, as each has order at most twice its excess. Together with the isolates they use at most 19 vertices. The order used is congruent to $-E\equiv29\pmod3$, so three-vertex paths fill the remaining places uniquely. The component multiset determines the graph up to isomorphism.
+
+The reciprocal of the denominator has coefficients $1,1,2,2,3,4,6,8,10$ through degree eight, by geometric expansion. For $E=1,4,7$ we therefore get $4,9,25$ types with $10,11,12$ twin pairs, respectively. This gives 38 in all and proves Theorem~\ref{main}. The routine \texttt{completions} independently counts the multisets by order.
+\newpage
+\section{The sharp ratio from order 35 onward}
+The same component calculation gives an extremal result for the size of the failure.
+
+\begin{theorem}\label{ratio}
+Let $G$ be a finite simple graph of order $n\ge35$ whose complement $F$ has maximum degree at most three. Let $c_j$ count zero forcing sets of size $n-j$ in $G$, and suppose $c_4>0$. Put $B=\binom n2$ and $h=\lceil(n-7)/3\rceil$. Then
+\[
+ \frac{c_2c_4}{c_3^2}\le \frac{(B-h)(2n-8)}{(6n-20)^2}.
+\]
+Equality holds precisely when $F$ consists of a four-cycle with a leaf at each of two adjacent vertices and a disjoint union of cliques and complete bipartite graphs on the remaining vertices, with exactly $h$ unordered pairs of vertices having identical neighbors outside the pair. Up to isomorphism the number of maximizers is $2,1,4$ according as $n\equiv0,1,2\pmod3$.
+\end{theorem}
+
+\begin{proof}
+Write $A=18(n-10/3)^2$ and $D=18(n-3)^2$. We first show that each component satisfies $x^2\ge Dt$, with two possible exceptions. For $m\ge11$ and $t>0$, \eqref{bound} and \eqref{cycles} give
+\[
+ x\ge 9(n-9)+\bigl(\tfrac34(n-9)+4\bigr)t.
+\]
+Squaring and using $(u+v)^2\ge4uv$ gives $x^2\ge 9(n-9)(3n-11)t>Dt$, since $(n-9)(3n-11)-2(n-3)^2=(n-13)^2-88>0$.
+For $m\le10$, the same enumeration in \texttt{components} checks $q^2\ge18t$ and tests $x(35)^2\ge18\cdot32^2t$. The latter inequality persists whenever it holds at 35, since $x(n)=x(35)+(n-35)q$. The only exceptions at 35 have
+\[
+ (m,a,b,q,t)=(6,16,4,6,2)\quad\text{or}\quad(8,56,26,12,8).
+\]
+The first is the square with two leaves in Section~4. Both satisfy $x^2=At$ for all $n\ge35$. For the second, $y=8(n-4)-6$.
+
+Set $M=AB/(B-h)$. We have
+\[
+ \frac{h}{B}\le\frac{2(n-5)}{3n(n-1)}<\frac{2}{3n}
+ <1-\frac{A}{D}=\frac{6n-19}{9(n-3)^2}.
+\]
+Thus $D>M$, and $x^2>M y/(n-4)$ for a component outside the two exceptional profiles with $x>0$, by $y\le(n-4)t$. This strict bound holds for the eight-vertex exception too, since $3/[4(n-4)]>h/B$.
+
+For a square with leaves, the deficit $M y/(n-4)-x^2$ is $2(M-A)<2(D-A)=24n-76$. If any other component has $q>0$, its $x$ is at least $n-4$. In the expansion of $c_3^2$, assign to each such square its products $x_C x_{C'}$ with all other components, counting ordered pairs. Each square receives at least $(6n-20)(n-4)>24n-76$. Consequently $c_3^2>M c_4/(n-4)$ except possibly when a single square with leaves is the only component with $q>0$. The strict inequality implies the claimed strict ratio bound by $c_2\le B$ and $A=(6n-20)^2/2$.
+
+In the remaining case the other components are cliques and complete bipartite graphs by Section~4. Each nontrivial one of order $k$ contains at least $k/3$ twin pairs by the formulas there. The $\ell$ isolates contribute $\binom{\ell}{2}\ge(\ell-1)/3$, so the total loss is at least $h$. To attain it, write $n-6=3r+s$, $0\le s<3$. Take $r$ three-vertex paths and, according as $s=0,1,2$, add nothing, one isolate or one edge. Since $c_3=6n-20$ and $c_4=2n-8$, equality is equivalent to losing exactly $h$ pairs.
+
+For $n\le51$ the same lower bound on the loss also follows from Yuuki~\cite[Proposition~4.2]{Y} with $k=6$, since the other components contribute no triples and $\lfloor(n-5)/3\rfloor=h$.
+
+For equality the exterior excess of Section~4 must be $3h-(n-6)$, which is $0,-1,1$ according as $n\equiv0,1,2\pmod3$. The same coefficient formula applies with $n-6\ge29$ exterior vertices. Indeed, positive-excess components now use at most four vertices and there are at most two isolates. The respective coefficients are $2,1,4$, proving the count.
+\end{proof}
+
+\begin{corollary}
+A finite simple graph of order $n$ with subcubic complement and a non-log-concave zero forcing polynomial exists exactly for $n\ge35$.
+\end{corollary}
+\begin{proof}
+Theorem~\ref{main} settles orders through 35. For larger orders the equality examples of Theorem~\ref{ratio} lose at most as many pairs as Kishore's matching construction, with identical $c_3,c_4$, so the strict inequality of Proposition~5 in \cite{K} persists.
+\end{proof}
+
+\paragraph{Verification.}
+The Lean theorem \href{https://github.com/the-omega-institute/trureturing/blob/10faae66ff52d6bccc1261e8edfd1c0fe129fbb2/D5/S3/Combinatorics/Graph/ZeroForcing/SubcubicMinimum.lean}{\texttt{SubcubicMinimum.order35\_minimum}} gives the least order 35. The declaration \href{https://github.com/the-omega-institute/trureturing/blob/10faae66ff52d6bccc1261e8edfd1c0fe129fbb2/D5/S3/Combinatorics/Graph/ZeroForcing/SubcubicLogConcavity.lean}{\texttt{order35\_exists}} gives the coefficients $(1,35,585,190,62)$ of a witness, with all later white counts zero. The declaration \href{https://github.com/the-omega-institute/trureturing/blob/10faae66ff52d6bccc1261e8edfd1c0fe129fbb2/D5/S3/Combinatorics/Graph/ZeroForcing/SubcubicSizeReduction.lean}{\texttt{productive\_deletion\_bound}} proves \eqref{cycles} by edge deletion, using $t-\lfloor t/4\rfloor=\lceil3t/4\rceil$. The cycle-space proof, classification, sharp ratio and count of maximizers are given here by written arguments and finite checks. This result was found with trureturing, the authors' AI orchestration system; its Codex agents wrote the proof and the Lean formalization, and the note is deposited only after an independent review passes it.
+
+\begin{thebibliography}{BHL}
+\bibitem[BHL]{BHL} W. Barrett, H. van der Holst and R. Loewy,
+\emph{Graphs whose minimal rank is two}, Electronic Journal of Linear Algebra \textbf{11} (2004), 258--280.
+\href{https://doi.org/10.13001/1081-3810.1137}{doi:10.13001/1081-3810.1137}.
+\bibitem[B]{B} K. Boyer, B. Brimkov, S. English, D. Ferrero, A. Keller, R. Kirsch, M. Phillips and C. Reinhart,
+\emph{The zero forcing polynomial of a graph}, Discrete Applied Mathematics \textbf{258} (2019), 35--48.
+\href{https://doi.org/10.1016/j.dam.2018.11.033}{doi:10.1016/j.dam.2018.11.033}. Numbering follows \href{https://arxiv.org/pdf/1801.08910v1}{arXiv:1801.08910v1}.
+\bibitem[Th]{Th} B. Brimkov, \href{https://hdl.handle.net/1911/102270}{\emph{Graph Coloring, Zero Forcing, and Related Problems}}, PhD thesis, Rice University (2017).
+\bibitem[K0]{K0} A. Kishore, \href{https://github.com/Invictine/zero-forcing-g25/blob/48b71f3d47ea60503b4b26981081990312574374/orders-13-16/paper.pdf}{\emph{Structural restrictions on small graphs with non-unimodal zero-forcing polynomials}}, 12 December 2026.
+\bibitem[K]{K} A. Kishore,
+\emph{Zero-forcing polynomials of complements of subcubic graphs and of graphs built by unions and joins},
+\href{https://arxiv.org/pdf/2612.21558v1}{arXiv:2612.21558v1} (2026).
+\bibitem[KC]{KC} A. Kishore, \href{https://github.com/Invictine/zero-forcing-g25/blob/d5294010862acd7fde5532b255dec134be0d514e/structural-bounds/results.txt}{verification output} accompanying \cite{K}, 13 December 2026, under Subcubic proof checks.
+\bibitem[MP]{MP} B. D. McKay and A. Piperno,
+\emph{Practical graph isomorphism, II}, Journal of Symbolic Computation \textbf{60} (2014), 94--112.
+\href{https://doi.org/10.1016/j.jsc.2013.09.003}{doi:10.1016/j.jsc.2013.09.003}. \href{https://arxiv.org/pdf/1301.1493v1}{arXiv:1301.1493v1}.
+\bibitem[S1]{S1} Sniper AI research project, Agent~3, \href{https://github.com/FlareZ123/sniper/blob/f2d61f6b90baf011c5a8b243ce0df8a73f6ecd31/problems/zero-forcing-nonunimodal-minimum/im-results/seventeen-vertex-join-agent3.md}{\emph{A seventeen-vertex counterexample and exact join counting}}, 1 December 2026.
+\bibitem[S2]{S2} Sniper AI research project, Agent~3, \href{https://github.com/FlareZ123/sniper/blob/0a3a6ce96923097e61fb1c845cde3184f5d99102/problems/zero-forcing-nonunimodal-minimum/im-results/exact-join-class-and-order11-exclusion-agent3.md}{\emph{Exact restricted minimum 17 and unrestricted lower bound 12}}, 1 December 2026.
+\bibitem[Y]{Y} Yuuki (ksoliton), \href{https://github.com/ksoliton/zf4-zero-forcing/blob/9dcf6fe82ec9780b090a4b61871916fe371cc34e/paper/paper_en.pdf}{\emph{The Minimum Order of a Graph with a Non-Unimodal Zero Forcing Polynomial and Complement of Maximum Degree Four}}, 22 December 2026, PDF of 26 December 2026.
+\end{thebibliography}
+\end{document}

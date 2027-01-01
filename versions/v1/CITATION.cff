@@ -1,0 +1,10 @@
+cff-version: 1.2.0
+message: "If you use this work, cite it."
+title: "Order 35 and the sharp log-concavity bound in Kishore's problem on zero forcing with subcubic complements"
+authors:
+  - name: "Haobo Ma"
+  - name: "Wenlin Zhang"
+date-released: "2026-12-31"
+version: "1"
+url: "https://mathesis-omega-research.apps.chrono-ai.fun/papers/kishore-2026-subcubic-zero-forcing-minimum?version=1"
+license: "CC-BY-4.0"

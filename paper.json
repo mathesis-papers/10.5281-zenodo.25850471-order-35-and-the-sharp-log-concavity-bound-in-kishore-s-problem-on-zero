@@ -1,0 +1,69 @@
+{
+  "files": {
+    "pdf": {
+      "bytes": 100285,
+      "matches_public": true,
+      "path": "paper.pdf",
+      "public_sha256": "04cb66c7b74d3e2d94c3c33c67d6be2e806446d911395d98e7bc686e9324fcf4",
+      "sha256": "04cb66c7b74d3e2d94c3c33c67d6be2e806446d911395d98e7bc686e9324fcf4"
+    },
+    "source": {
+      "bytes": 13657,
+      "matches_public": true,
+      "path": "source.archive",
+      "public_sha256": "ca54984f9eedc47fc60b4daa0b9a76326a7d53837326a319c152878a0dfb6c0d",
+      "sha256": "ca54984f9eedc47fc60b4daa0b9a76326a7d53837326a319c152878a0dfb6c0d"
+    }
+  },
+  "source_identity": "Mathesis public projection",
+  "work": {
+    "abstract_text": "Kishore's minimum-order question for failure of zero-forcing log-concavity with subcubic complements (arXiv:2612.21558v1, Section 3, p. 4, after Proposition 5) has answer 35, by a component bound and enumeration through ten vertices. Exactly 38 graphs up to isomorphism attain this minimum. For each order n ≥ 35 we maximize c₂c₄/c₃² among graphs in this class with c₄ > 0, where cⱼ counts zero forcing sets of size n − j. We characterize the maximizers and show that their number up to isomorphism has period three.",
+    "authors": [
+      {
+        "affiliation": "ChronoAI Pte Ltd, Singapore",
+        "name": "Haobo Ma"
+      },
+      {
+        "affiliation": "National University of Singapore; ChronoAI Pte Ltd, Singapore",
+        "name": "Wenlin Zhang"
+      }
+    ],
+    "concept_doi": null,
+    "current_version": 1,
+    "doi": null,
+    "kind": "note",
+    "lean_source": {
+      "revision": "10faae66ff52d6bccc1261e8edfd1c0fe129fbb2",
+      "url": "https://github.com/the-omega-institute/trureturing/blob/10faae66ff52d6bccc1261e8edfd1c0fe129fbb2/D5/S3/Combinatorics/Graph/ZeroForcing/SubcubicMinimum.lean"
+    },
+    "license": "CC-BY-4.0",
+    "msc": [],
+    "pdf": {
+      "bytes": 100285,
+      "sha256": "04cb66c7b74d3e2d94c3c33c67d6be2e806446d911395d98e7bc686e9324fcf4",
+      "url": "/api/v1/collected-papers/kishore-2026-subcubic-zero-forcing-minimum/files/pdf?version=1"
+    },
+    "previous_version": null,
+    "publication": "public",
+    "published_on": "2026-12-31T21:51:58.160564250Z",
+    "record": "kishore-2026-subcubic-zero-forcing-minimum",
+    "repository_name": "10.5281-zenodo.25850471-order-35-and-the-sharp-log-concavity-bound-in-kishore-s-problem-on-zero",
+    "source": {
+      "bytes": 13657,
+      "sha256": "ca54984f9eedc47fc60b4daa0b9a76326a7d53837326a319c152878a0dfb6c0d",
+      "url": "/api/v1/collected-papers/kishore-2026-subcubic-zero-forcing-minimum/files/source?version=1"
+    },
+    "title": "Order 35 and the sharp log-concavity bound in Kishore's problem on zero forcing with subcubic complements",
+    "versions": [
+      {
+        "changelog": null,
+        "previous_version": null,
+        "published_on": "2026-12-31T21:51:58.160564250Z",
+        "revision": "1",
+        "version": 1,
+        "version_label": null
+      }
+    ],
+    "work": "kishore-2026-subcubic-zero-forcing-minimum"
+  }
+}
