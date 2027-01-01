@@ -5,13 +5,15 @@
 Kishore's minimum-order question for failure of zero-forcing log-concavity with subcubic complements (arXiv:2612.21558v1, Section 3, p. 4, after Proposition 5) has answer 35, by a component bound and enumeration through ten vertices. Exactly 38 graphs up to isomorphism attain this minimum. For each order n ≥ 35 we maximize c₂c₄/c₃² among graphs in this class with c₄ > 0, where cⱼ counts zero forcing sets of size n − j. We characterize the maximizers and show that their number up to isomorphism has period three.
 
 - PDF: [frozen public file](paper.pdf)
+- DOI: [https://doi.org/10.5281/zenodo.25850472](https://doi.org/10.5281/zenodo.25850472)
+- Concept DOI: [https://doi.org/10.5281/zenodo.25850471](https://doi.org/10.5281/zenodo.25850471)
 - License: CC-BY-4.0
 - Version: 1
 - Mathesis record: [kishore-2026-subcubic-zero-forcing-minimum](https://mathesis-omega-research.apps.chrono-ai.fun/papers/kishore-2026-subcubic-zero-forcing-minimum?version=1)
 
 ## How to cite
 
-Haobo Ma, Wenlin Zhang (2026). Order 35 and the sharp log-concavity bound in Kishore's problem on zero forcing with subcubic complements. Mathesis, version 1. https://mathesis-omega-research.apps.chrono-ai.fun/papers/kishore-2026-subcubic-zero-forcing-minimum?version=1
+Haobo Ma, Wenlin Zhang (2026). Order 35 and the sharp log-concavity bound in Kishore's problem on zero forcing with subcubic complements. Mathesis, version 1. https://doi.org/10.5281/zenodo.25850472
 
 ## Statement progress
 
